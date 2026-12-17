@@ -14,7 +14,7 @@ interface TipWidgetProps {
  * The tip flow:
  *   1. Pick 1, 2 or 5 USDC.
  *   2. POST /api/tip, and the server creates a Strimz payment session.
- *   3. `useStrimzCheckout()` opens Strimz's hosted checkout for that session and listens for
+ *   3. `useStrimzCheckout()` opens Strimz's hosted checkout in a new tab and listens for
  *      the result.
  *   4. On success the widget shows a receipt.
  *
@@ -144,16 +144,17 @@ export function TipWidget({ creator }: TipWidgetProps) {
       <div className="mt-6">
         <button
           type="button"
-          disabled={loading || checkout.status === 'open'}
+          disabled={loading}
           onClick={tip}
           className="btn btn-primary w-full"
         >
-          {loading
-            ? 'Preparing…'
-            : checkout.status === 'open'
-              ? 'Waiting for signature…'
-              : `Tip ${chosenAmount} USDC`}
+          {loading ? 'Preparing…' : `Tip ${chosenAmount} USDC`}
         </button>
+        {checkout.status === 'open' && (
+          <p className="muted mt-3 text-center text-xs" role="status">
+            Finish in the Strimz tab. Closed it? Press the button to open it again.
+          </p>
+        )}
       </div>
 
       <p className="muted mt-4 text-center text-xs">
