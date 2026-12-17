@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useStrimzSubscribe } from '@strimz/sdk-react'
 import { ArrowRightIcon } from './Icons'
 import { SoundLine } from './SoundLine'
 
@@ -12,16 +13,19 @@ const BENEFITS = [
 ] as const
 
 /**
- * Pro subscription CTA. On click we hit /api/subscribe which:
- *   1. Finds-or-creates the Fanline Pro plan on Strimz
- *   2. Returns the plan's hosted-checkout URL
- * We then redirect the whole page to the hosted checkout so the payer
- * signs the EIP-2612 permit + createSubscription in the same flow
- * Strimz already ships for the merchant dashboard.
+ * Pro subscription CTA. /api/subscribe finds or creates the Fanline Pro plan on Strimz, then
+ * `useStrimzSubscribe()` opens the plan checkout in a new tab and reports the result here.
  */
 export function ProCard() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [joined, setJoined] = useState(false)
+
+  const subscribe = useStrimzSubscribe({
+    mode: 'popup',
+    onSuccess: () => setJoined(true),
+    onError: (err) => setError(err.message),
+  })
 
   async function goPro() {
     setLoading(true)
@@ -30,9 +34,10 @@ export function ProCard() {
       const res = await fetch('/api/subscribe', { method: 'POST' })
       const body = await res.json()
       if (!res.ok) throw new Error(body.error ?? 'Could not open subscription')
-      window.location.assign(body.checkoutUrl)
+      subscribe.open(body.planId)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong')
+    } finally {
       setLoading(false)
     }
   }
@@ -73,18 +78,28 @@ export function ProCard() {
                 {error}
               </p>
             )}
-            <button
-              type="button"
-              onClick={goPro}
-              disabled={loading}
-              className="btn btn-primary mt-8 w-full"
-            >
-              {loading ? 'Opening checkout…' : 'Join Pro'}
-              {!loading && <ArrowRightIcon className="h-4 w-4" />}
-            </button>
-            <p className="mt-3 text-center text-xs opacity-60">
-              One approval sets up the monthly charge. Cancel any time.
-            </p>
+            {joined ? (
+              <p role="status" className="bg-brand-500/15 mt-8 rounded-xl p-4 text-center font-semibold">
+                You&apos;re Pro. Your subscription renews monthly from your wallet. Cancel any time.
+              </p>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={goPro}
+                  disabled={loading}
+                  className="btn btn-primary mt-8 w-full"
+                >
+                  {loading ? 'Opening checkout…' : 'Join Pro'}
+                  {!loading && <ArrowRightIcon className="h-4 w-4" />}
+                </button>
+                <p className="mt-3 text-center text-xs opacity-60" role="status">
+                  {subscribe.status === 'open'
+                    ? 'Finish in the Strimz tab. Closed it? Press Join Pro to open it again.'
+                    : 'One approval sets up the monthly charge. Cancel any time.'}
+                </p>
+              </>
+            )}
           </div>
         </div>
       </div>

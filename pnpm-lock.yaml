@@ -15,8 +15,8 @@ importers:
         specifier: ^0.19.0
         version: 0.19.1(typescript@5.9.3)
       '@strimz/sdk-react':
-        specifier: ^0.6.0
-        version: 0.6.1(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.9.3)(zod@3.25.76)
+        specifier: ^0.7.0
+        version: 0.7.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.9.3)(zod@3.25.76)
       next:
         specifier: ^15.5.29
         version: 15.5.29(@types/node@22.20.7)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -1368,8 +1368,8 @@ packages:
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
 
-  '@strimz/sdk-react@0.6.1':
-    resolution: {integrity: sha512-ua5r/f7a68xzDfc+kqsReZuK2397lkj6lzOYA7r6IK92TAwyBxRZMuckzEqnSBe0hDo1PDsQRxjOSG0mA9XkpA==}
+  '@strimz/sdk-react@0.7.0':
+    resolution: {integrity: sha512-7qx96UIBGp/o8ySH3CLC5QJ5UpUIcfpUZIEVr0QB2dwHEoZufntrnaemarPbnY3npMA6akvsBpFJ6zajqQ7fgg==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
@@ -1377,14 +1377,26 @@ packages:
   '@strimz/sdk@0.19.1':
     resolution: {integrity: sha512-RKnJKPViBGwAGJ5eC834DEytb9XUDWCRTV15rJ0GgCvDLHEbujvmus+GkaKokmuE2pLSJ228prNPXBDYpTQrnQ==}
 
+  '@strimz/sdk@0.19.3':
+    resolution: {integrity: sha512-0wZpnDIjCt1P3ZRl+LYbsDWEe9jz0k4BEeZoixhrlj4uspIh1KYx1MCSkxH+jgg/nD+n5XaKoUP4BJVxdNqvTw==}
+
   '@strimz/shared-config@0.14.0':
     resolution: {integrity: sha512-oy/g2SJc8pUjCjBr1gkzCKy786RC7QTO09sWuAJQcwy1sY1kEzl0FNuZCqNrCFhSqUFvFRIVIa1k+fH9GjXYbg==}
+
+  '@strimz/shared-config@0.15.0':
+    resolution: {integrity: sha512-jCFBWqfaJnflin6zxjPHWpchBQzwyZ3oXjflf0JcYihmm8cY7b0F/1ep+QKimcdZSPMT0gHGRzGvslGs73F0sQ==}
 
   '@strimz/shared-crypto@0.3.6':
     resolution: {integrity: sha512-oTjJant7NwKWw/8JAYGKjLlGz+WoFg+CQ5SvBMMnQnSB1yUaVZjd9QP+NoTCSq91OmKm/ka6HtIjVyBFGs3eqQ==}
 
+  '@strimz/shared-crypto@0.3.8':
+    resolution: {integrity: sha512-8Rr5K+9H+mL1C4hsy1zF5Zx1HiIAdzYmFi1GqwsWsdJRxwBdJDzh6fzlyuIGF1iEb+iLLyNLOY1k/5swb6Q+lg==}
+
   '@strimz/shared-types@0.23.0':
     resolution: {integrity: sha512-EVs8mxM7Uz5Id+0RwE/kNkGGTfV3sLsxuOE3zZ42QSEmqO8J2hNZiMNNS8LxtK10ypD4ETjJ+V0cMuMdghDFUw==}
+
+  '@strimz/shared-types@0.24.0':
+    resolution: {integrity: sha512-ks+l66hUxyzO/s8cDccvH4dBjp63ogAQGqFCRfI/JbI0ZSL4b92v24y0t/FZqxPqzmhOFbIJ91CbxN0/Mrvvow==}
 
   '@swc/helpers@0.5.15':
     resolution: {integrity: sha512-JQ5TuMi45Owi4/BIMAJBoSQoOJu12oOk/gADqlcUL9JEdHB8vyjUSsxqeNXnmXHjYKMi2WcYtezGEEhqUI/E2g==}
@@ -5040,11 +5052,11 @@ snapshots:
 
   '@speed-highlight/core@1.2.24': {}
 
-  '@strimz/sdk-react@0.6.1(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.9.3)(zod@3.25.76)':
+  '@strimz/sdk-react@0.7.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
-      '@strimz/sdk': 0.19.1(typescript@5.9.3)
-      '@strimz/shared-config': 0.14.0(typescript@5.9.3)(zod@3.25.76)
-      '@strimz/shared-types': 0.23.0(typescript@5.9.3)
+      '@strimz/sdk': 0.19.3(typescript@5.9.3)
+      '@strimz/shared-config': 0.15.0(typescript@5.9.3)(zod@3.25.76)
+      '@strimz/shared-types': 0.24.0(typescript@5.9.3)
       react: 19.1.0
       react-dom: 19.1.0(react@19.1.0)
     transitivePeerDependencies:
@@ -5066,7 +5078,29 @@ snapshots:
       - typescript
       - utf-8-validate
 
+  '@strimz/sdk@0.19.3(typescript@5.9.3)':
+    dependencies:
+      '@strimz/shared-config': 0.15.0(typescript@5.9.3)(zod@3.25.76)
+      '@strimz/shared-crypto': 0.3.8(typescript@5.9.3)(zod@3.25.76)
+      '@strimz/shared-types': 0.24.0(typescript@5.9.3)
+      zod: 3.25.76
+    transitivePeerDependencies:
+      - bufferutil
+      - mppx
+      - typescript
+      - utf-8-validate
+
   '@strimz/shared-config@0.14.0(typescript@5.9.3)(zod@3.25.76)':
+    dependencies:
+      viem: 2.58.8(typescript@5.9.3)(zod@3.25.76)
+    transitivePeerDependencies:
+      - bufferutil
+      - mppx
+      - typescript
+      - utf-8-validate
+      - zod
+
+  '@strimz/shared-config@0.15.0(typescript@5.9.3)(zod@3.25.76)':
     dependencies:
       viem: 2.58.8(typescript@5.9.3)(zod@3.25.76)
     transitivePeerDependencies:
@@ -5087,9 +5121,30 @@ snapshots:
       - utf-8-validate
       - zod
 
+  '@strimz/shared-crypto@0.3.8(typescript@5.9.3)(zod@3.25.76)':
+    dependencies:
+      '@strimz/shared-config': 0.15.0(typescript@5.9.3)(zod@3.25.76)
+      viem: 2.58.8(typescript@5.9.3)(zod@3.25.76)
+    transitivePeerDependencies:
+      - bufferutil
+      - mppx
+      - typescript
+      - utf-8-validate
+      - zod
+
   '@strimz/shared-types@0.23.0(typescript@5.9.3)':
     dependencies:
       '@strimz/shared-config': 0.14.0(typescript@5.9.3)(zod@3.25.76)
+      zod: 3.25.76
+    transitivePeerDependencies:
+      - bufferutil
+      - mppx
+      - typescript
+      - utf-8-validate
+
+  '@strimz/shared-types@0.24.0(typescript@5.9.3)':
+    dependencies:
+      '@strimz/shared-config': 0.15.0(typescript@5.9.3)(zod@3.25.76)
       zod: 3.25.76
     transitivePeerDependencies:
       - bufferutil
